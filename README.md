@@ -15,4 +15,4 @@
 - **1.1.0부터** 위 설치 가이드(무선 디버깅)로 설치하고 사용할 수 있습니다.
 - 1.0.0 ~ 1.0.3: 설치 불가
 
-가이드 파일: [`index.html`](index.html)
+📖 설치 가이드 웹사이트: https://ruru12p.github.io/dynamic-island-releases/
