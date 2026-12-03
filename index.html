@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아일랜드 설치 가이드</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* 레이아웃: 한 줄 세로 흐름. 휴대폰에서 따라 하며 보는 체크리스트 — 단계 번호는 실제 순서 */
+:root {
+  --bg: #f3f4f7;
+  --surface: #ffffff;
+  --ink: #15171c;
+  --ink-2: #5b606c;
+  --line: #e1e3ea;
+  --accent: #2f5bea;
+  --accent-soft: #e6ecfd;
+  --warn: #b25b00;
+  --warn-soft: #fff1df;
+  --ok: #17803d;
+  --ok-soft: #e3f5e9;
+  --island: #000000;
+  --island-ink: #f5f6f8;
+  --phone: #fbfbfd;
+  --font-head: "IBM Plex Sans KR", "Noto Sans KR", system-ui, sans-serif;
+  --font-body: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1115; --surface: #181b21; --ink: #eceef3; --ink-2: #a2a8b5; --line: #2a2e37;
+    --accent: #7b9bff; --accent-soft: #1d2747; --warn: #ffb35c; --warn-soft: #3a2810;
+    --ok: #5fd68a; --ok-soft: #13301f; --island: #000000; --island-ink: #f5f6f8; --phone: #101216;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1115; --surface: #181b21; --ink: #eceef3; --ink-2: #a2a8b5; --line: #2a2e37;
+  --accent: #7b9bff; --accent-soft: #1d2747; --warn: #ffb35c; --warn-soft: #3a2810;
+  --ok: #5fd68a; --ok-soft: #13301f; --island: #000000; --island-ink: #f5f6f8; --phone: #101216;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 16px/1.7 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 430px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; line-height: 1.35; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+strong { font-weight: 700; }
+
+/* 머리말 */
+header { padding-top: 36px; display: flex; flex-direction: column; gap: 14px; }
+.island {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 10px;
+  background: var(--island); color: var(--island-ink); border-radius: 999px;
+  padding: 7px 16px 7px 9px; font: 500 13px/1 var(--font-body);
+}
+.island .cam { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #3a3f4b, #0b0c0f 70%); box-shadow: 0 0 0 2px #1c1f26; }
+h1 { font-size: clamp(26px, 7.5vw, 31px); font-weight: 700; letter-spacing: -0.01em; }
+.lede { color: var(--ink-2); max-width: 60ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 13px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; color: var(--ink-2); }
+
+/* 목차 */
+nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+nav.toc h2 { font-size: 14px; letter-spacing: 0.04em; color: var(--ink-2); font-weight: 600; margin-bottom: 8px; }
+nav.toc ol { margin: 0; padding-left: 22px; display: grid; gap: 2px; }
+nav.toc a { text-decoration: none; color: var(--ink); }
+nav.toc a:hover { color: var(--accent); }
+
+/* 안내 상자 */
+.note { border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.note.warn { background: var(--warn-soft); }
+.note.warn .note-t { color: var(--warn); }
+.note.ok { background: var(--ok-soft); }
+.note.ok .note-t { color: var(--ok); }
+.note.info { background: var(--accent-soft); }
+.note.info .note-t { color: var(--accent); }
+.note-t { font-weight: 700; font-family: var(--font-head); }
+.note code { font-family: var(--font-mono); font-size: 13px; }
+
+/* 단계 */
+section.step { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
+.step-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.step-head h2 { flex: 1; min-width: 0; }
+.num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center; font: 700 15px/1 var(--font-head); font-variant-numeric: tabular-nums; }
+.step-head h2 { font-size: 19px; font-weight: 700; }
+.step-head .once { font-size: 12px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+ol.do { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+ol.do li::marker { color: var(--ink-2); font-weight: 500; }
+ol.do li { padding-left: 2px; }
+.sub { color: var(--ink-2); font-size: 14px; display: block; margin-top: 2px; }
+
+/* 설정 경로 */
+.path { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 2px; margin: 4px 0; }
+.path span { background: var(--accent-soft); color: var(--ink); border-radius: 8px; padding: 2px 9px; font-size: 14px; font-weight: 500; }
+.path i { font-style: normal; color: var(--ink-2); padding: 0 3px; font-size: 13px; }
+
+/* 앱 카드 */
+.apps { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.app { border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.app-top { display: flex; align-items: center; gap: 12px; }
+.app-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font: 700 18px/1 var(--font-head); color: #fff; flex: none; }
+.app-ico.shz { background: linear-gradient(135deg, #3f7cf0, #26a6c9); }
+.app-ico.uni { background: linear-gradient(135deg, #f08a24, #e2551b); }
+.app h3 { font-size: 17px; }
+.app .pkg { font: 500 12px/1.4 var(--font-mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.app p { font-size: 14px; color: var(--ink-2); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; border-radius: 12px; padding: 11px 16px; margin-top: auto; }
+.btn:hover { filter: brightness(1.08); }
+.btn.big { padding: 14px 18px; font-size: 16px; }
+
+/* One UI 화면 모형 */
+.mock { background: var(--phone); border: 1px solid var(--line); border-radius: 22px; padding: 12px; max-width: 100%; width: 100%; align-self: center; display: flex; flex-direction: column; gap: 8px; }
+.mock-t { font: 700 18px/1.3 var(--font-head); padding: 4px 6px 6px; }
+.mock-group { background: var(--surface); border-radius: 16px; overflow: hidden; }
+.mock-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line); font-size: 15px; }
+.mock-row:first-child { border-top: 0; }
+.mock-row .t { flex: 1; min-width: 0; }
+.mock-row .t small { display: block; color: var(--ink-2); font-size: 12px; line-height: 1.4; }
+.mock-row.hl { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 12px; }
+.tog { width: 40px; height: 22px; border-radius: 999px; background: var(--line); position: relative; flex: none; }
+.tog::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.tog.on { background: var(--accent); }
+.tog.on::after { left: 21px; }
+.tap { font-size: 11px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.mock-dialog { background: var(--surface); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
+.mock-dialog .code { font: 500 32px/1.2 var(--font-mono); letter-spacing: 0.18em; }
+.mock-dialog small { color: var(--ink-2); font-size: 12px; }
+.mock-dialog .ip { font: 500 13px/1.4 var(--font-mono); color: var(--ink-2); }
+.mock-dialog .cancel { color: var(--accent); font-weight: 700; font-size: 14px; padding-top: 6px; }
+.mock-noti { background: var(--surface); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.mock-noti .from { font-size: 12px; color: var(--ink-2); }
+.mock-noti .field { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: 500 15px/1.2 var(--font-mono); color: var(--ink-2); display: flex; justify-content: space-between; }
+.mock-noti .field b { color: var(--accent); font-family: var(--font-body); font-size: 13px; }
+.cap { text-align: center; color: var(--ink-2); font-size: 12px; }
+
+/* 접기 */
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0 16px; }
+details + details { margin-top: -8px; }
+summary { cursor: pointer; padding: 14px 0; font-weight: 700; font-family: var(--font-head); list-style: none; display: flex; gap: 10px; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; color: var(--accent); font-family: var(--font-mono); width: 14px; flex: none; }
+details[open] summary::before { content: "−"; }
+details > div { padding-bottom: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+pre { margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font: 500 13px/1.6 var(--font-mono); }
+
+h2.part { font-size: 22px; padding-top: 12px; }
+footer { color: var(--ink-2); font-size: 13px; padding-top: 8px; }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="island"><span class="cam"></span>Galaxy Dynamic Island · 베타</div>
+  <h1>아일랜드 앱 설치 가이드</h1>
+  <p class="lede">삼성 갤럭시(안드로이드 13, One UI 5) 기준입니다. PC 없이 폰 하나로, <strong>무선 디버깅</strong>과 <strong>Shizuku</strong>를 이용해 설치합니다. 처음 한 번만 하면 되고, 10~15분 정도 걸립니다.</p>
+  <div class="meta">
+    <span class="chip">안드로이드 13 이상</span>
+    <span class="chip">Wi‑Fi 연결 필요</span>
+    <span class="chip">PC · 루팅 불필요</span>
+  </div>
+</header>
+
+<div class="note warn">
+  <span class="note-t">왜 그냥 설치하면 안 되나요?</span>
+  <p>국내 갤럭시(모델명이 N으로 끝남)는 보이스피싱 방지 기능 때문에, 스토어 밖에서 받은 앱 중 <strong>접근성 권한</strong>을 쓰는 앱을 자동으로 막습니다. 아일랜드는 카메라 구멍 위에 섬을 그리려면 접근성이 꼭 필요해서, APK 파일을 눌러 설치하면 <em>“휴대전화 데이터 보호를 위해 이 제한은 끌 수 없습니다”</em>라는 창이 뜨고 막힙니다.</p>
+  <p>무선 디버깅으로 설치하면 PC에서 개발자가 설치하는 것과 같은 방식이라 이 차단을 거치지 않습니다. 아직 베타라 플레이스토어에 올리지 못해서 쓰는 방법입니다.</p>
+</div>
+
+<nav class="toc" aria-label="목차">
+  <h2>순서</h2>
+  <ol>
+    <li><a href="#s1">개발자 옵션 켜기</a></li>
+    <li><a href="#s2">플레이스토어에서 앱 2개 받기</a></li>
+    <li><a href="#s3">보안 위험 자동 차단 끄기</a></li>
+    <li><a href="#s4">무선 디버깅 켜기</a></li>
+    <li><a href="#s5">Shizuku와 페어링하기</a></li>
+    <li><a href="#s6">Shizuku 시작하기</a></li>
+    <li><a href="#s7">아일랜드 APK 받기</a></li>
+    <li><a href="#s8">Shizuku로 설치하기</a></li>
+    <li><a href="#s9">앱 권한 켜기</a></li>
+    <li><a href="#s10">무선 디버깅 끄기</a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<section class="step" id="s1">
+  <div class="step-head"><span class="num">1</span><h2>개발자 옵션 켜기</h2><span class="once">처음 한 번</span></div>
+  <ol class="do">
+    <li>설정 앱을 열고 맨 아래로 내려갑니다.
+      <div class="path"><span>설정</span><i>›</i><span>휴대전화 정보</span><i>›</i><span>소프트웨어 정보</span></div>
+      <span class="sub">Z 폴드·Z 플립도 이름이 ‘휴대전화 정보’입니다. 펼친 화면에서는 설정이 좌우 두 칸으로 나뉘고, 왼쪽 목록 맨 아래에 있습니다.</span>
+    </li>
+    <li><strong>빌드번호</strong>를 빠르게 <strong>7번</strong> 누릅니다. 누르는 동안 남은 횟수가 화면 아래에 표시됩니다.</li>
+    <li>잠금화면 PIN·패턴·비밀번호를 쓰고 있다면 입력 화면이 뜹니다. 평소 잠금 해제하듯 입력하세요.</li>
+    <li>개발자 모드가 켜졌다는 안내가 뜨면 성공입니다. 이제 <strong>설정</strong> 맨 아래, ‘휴대전화 정보’ 밑에 <strong>개발자 옵션</strong>이 새로 생깁니다.</li>
+  </ol>
+  <div class="mock" aria-hidden="true">
+    <div class="mock-t">소프트웨어 정보</div>
+    <div class="mock-group">
+      <div class="mock-row"><div class="t">One UI 버전<small>5.1</small></div></div>
+      <div class="mock-row"><div class="t">Android 버전<small>13</small></div></div>
+      <div class="mock-row hl"><div class="t">빌드번호<small>TP1A.220624.014.F946NKSU…</small></div><span class="tap">7번 탭</span></div>
+    </div>
+  </div>
+  <p class="cap">화면 모양은 예시입니다. 버전과 빌드번호 글자는 기기마다 다릅니다.</p>
+</section>
+
+<!-- 2 -->
+<section class="step" id="s2">
+  <div class="step-head"><span class="num">2</span><h2>플레이스토어에서 앱 2개 받기</h2><span class="once">처음 한 번</span></div>
+  <p>둘 다 플레이스토어 앱이라 차단 없이 설치됩니다. 아래 버튼을 누르면 플레이스토어로 바로 이동합니다.</p>
+  <div class="apps">
+    <div class="app">
+      <div class="app-top"><span class="app-ico shz" aria-hidden="true">S</span><div><h3>Shizuku</h3><div class="pkg">moe.shizuku.privileged.api</div></div></div>
+      <p>무선 디버깅으로 얻은 개발자(ADB) 권한을 다른 앱에 빌려주는 다리 역할을 합니다.</p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api" target="_blank" rel="noopener">플레이스토어에서 받기</a>
+    </div>
+    <div class="app">
+      <div class="app-top"><span class="app-ico uni" aria-hidden="true">U</span><div><h3>Universal Installer</h3><div class="pkg">app.pwhs.universalinstaller</div></div></div>
+      <p>APK 설치 앱입니다. 설치 방식을 Shizuku로 고르면 차단 창 없이 설치합니다. 무료·오픈소스입니다.</p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=app.pwhs.universalinstaller" target="_blank" rel="noopener">플레이스토어에서 받기</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="step" id="s3">
+  <div class="step-head"><span class="num">3</span><h2>보안 위험 자동 차단 끄기</h2></div>
+  <p>삼성의 <strong>보안 위험 자동 차단</strong>이 켜져 있으면 스토어 밖 앱 설치와 USB·디버깅 명령이 막혀서, 다음 단계의 무선 디버깅 설치가 되지 않습니다. 설치하는 동안만 꺼 둡니다.</p>
+  <ol class="do">
+    <li>보안 메뉴로 들어갑니다.
+      <div class="path"><span>설정</span><i>›</i><span>보안 및 개인정보 보호</span><i>›</i><span>보안 위험 자동 차단</span></div>
+      <span class="sub">찾기 어렵다면 설정 맨 위 검색(돋보기)에 ‘자동 차단’을 입력하세요.</span>
+    </li>
+    <li>스위치를 <strong>끕니다</strong>. 잠금화면 인증을 물으면 입력합니다.</li>
+  </ol>
+  <div class="mock" aria-hidden="true">
+    <div class="mock-t">보안 위험 자동 차단</div>
+    <div class="mock-group">
+      <div class="mock-row hl"><div class="t">사용 안 함<small>허용되지 않은 출처의 앱 설치·USB 명령 차단</small></div><span class="tog"></span></div>
+    </div>
+  </div>
+  <p class="cap">화면 모양은 예시입니다.</p>
+  <div class="note info">
+    <span class="note-t">메뉴가 없다면 건너뛰세요</span>
+    <p>이 기능은 One UI 6(안드로이드 14)부터 생겼습니다. 안드로이드 13 폰에서는 메뉴가 없을 수 있고, 그럴 땐 바로 다음 단계로 넘어가면 됩니다. 설치를 마친 뒤 다시 켜도 아일랜드 앱 사용에는 지장 없습니다.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="step" id="s4">
+  <div class="step-head"><span class="num">4</span><h2>무선 디버깅 켜기</h2></div>
+  <ol class="do">
+    <li>폰이 <strong>Wi‑Fi에 연결</strong>되어 있는지 확인합니다. 모바일 데이터만으로는 켜지지 않습니다.</li>
+    <li>개발자 옵션으로 들어갑니다.
+      <div class="path"><span>설정</span><i>›</i><span>개발자 옵션</span></div>
+    </li>
+    <li>아래로 내려 <strong>디버깅</strong> 묶음에서 <strong>USB 디버깅</strong>을 켭니다. 경고 창이 뜨면 <strong>확인</strong>.</li>
+    <li>조금 더 아래 <strong>무선 디버깅</strong>의 <strong>오른쪽 스위치</strong>를 켭니다.</li>
+    <li>“이 네트워크에서 무선 디버깅을 허용할까요?” 같은 창이 뜨면 <strong>허용</strong>을 누릅니다.
+      <span class="sub">집 Wi‑Fi라면 ‘이 네트워크에서 항상 허용’을 체크해도 됩니다. 카페·회사 같은 공용 Wi‑Fi에서는 체크하지 마세요.</span>
+    </li>
+  </ol>
+  <div class="mock" aria-hidden="true">
+    <div class="mock-t">개발자 옵션</div>
+    <div class="mock-group">
+      <div class="mock-row"><div class="t">USB 디버깅<small>USB가 연결된 경우 디버그 모드 사용</small></div><span class="tog on"></span></div>
+      <div class="mock-row hl"><div class="t">무선 디버깅<small>글자를 누르면 세부 화면 · 스위치는 켜기/끄기</small></div><span class="tog on"></span></div>
+    </div>
+  </div>
+  <div class="note info">
+    <span class="note-t">스위치와 글자는 따로 눌러요</span>
+    <p>‘무선 디버깅’의 <strong>스위치</strong>는 켜고 끄는 용도이고, <strong>글자 부분</strong>을 눌러야 다음 단계에서 쓰는 세부 화면(페어링 코드)이 열립니다.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="step" id="s5">
+  <div class="step-head"><span class="num">5</span><h2>Shizuku와 페어링하기</h2><span class="once">처음 한 번</span></div>
+  <p>페어링은 폰과 Shizuku를 한 번 짝지어 두는 과정입니다. 한 번 해 두면 다음부터는 건너뜁니다.</p>
+  <ol class="do">
+    <li><strong>Shizuku</strong> 앱을 엽니다. <strong>알림 권한</strong>을 물으면 꼭 <strong>허용</strong>하세요. 페어링 코드는 Shizuku 알림으로 입력하기 때문에, 알림이 꺼져 있으면 입력할 곳이 없습니다.</li>
+    <li>‘<strong>무선 디버깅으로 시작</strong>’ 항목에서 <strong>페어링</strong>을 누릅니다. 알림창에 Shizuku의 ‘페어링 서비스 검색 중’ 알림이 생깁니다.</li>
+    <li>설정으로 가서 무선 디버깅 세부 화면을 엽니다.
+      <div class="path"><span>설정</span><i>›</i><span>개발자 옵션</span><i>›</i><span>무선 디버깅</span><i>›</i><span>페어링 코드로 기기 페어링</span></div>
+      <span class="sub">‘무선 디버깅’은 스위치가 아니라 글자를 눌러 들어갑니다.</span>
+    </li>
+    <li><strong>6자리 페어링 코드</strong>가 든 창이 뜹니다. 숫자를 기억해 두고, <strong>이 창은 닫지 마세요.</strong>
+      <span class="sub">창을 닫거나 다른 앱으로 넘어가면 코드가 바로 무효가 됩니다. 포트 번호는 Shizuku가 알아서 찾으니 적지 않아도 됩니다.</span>
+    </li>
+    <li>창을 띄운 채로 화면 맨 위에서 아래로 쓸어 <strong>알림창만</strong> 내립니다. Shizuku 알림이 ‘페어링 서비스를 찾았다’는 내용으로 바뀌어 있습니다.</li>
+    <li>알림의 <strong>페어링 코드 입력</strong>을 누르고 6자리 숫자를 입력해 보냅니다.</li>
+    <li>알림에 페어링에 성공했다고 나오면 끝입니다.</li>
+  </ol>
+  <div class="mock" aria-hidden="true">
+    <div class="mock-dialog">
+      <strong>기기와 페어링</strong>
+      <small>Wi‑Fi 페어링 코드</small>
+      <div class="code">482 910</div>
+      <small>IP 주소 및 포트</small>
+      <div class="ip">192.168.0.23:37105</div>
+      <div class="cancel">취소</div>
+    </div>
+    <p class="cap">↑ 이 창을 띄운 채로 알림창을 내려요</p>
+    <div class="mock-noti">
+      <span class="from">Shizuku · 지금</span>
+      <span>페어링 서비스를 찾았습니다</span>
+      <div class="field">482910 <b>보내기</b></div>
+    </div>
+  </div>
+  <p class="cap">코드와 주소는 예시입니다. 창 제목과 알림 문구는 버전에 따라 조금 다를 수 있습니다.</p>
+  <div class="note info">
+    <span class="note-t">Z 폴드라면 화면 분할이 편해요</span>
+    <p>펼친 화면에서 설정과 Shizuku를 나란히 띄워 두면 숫자를 보면서 입력할 수 있습니다. 필수는 아닙니다.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="step" id="s6">
+  <div class="step-head"><span class="num">6</span><h2>Shizuku 시작하기</h2></div>
+  <ol class="do">
+    <li>Shizuku 앱으로 돌아갑니다.</li>
+    <li>‘무선 디버깅으로 시작’ 항목의 <strong>시작</strong>을 누릅니다. 검은 화면에 글자가 잠깐 지나갑니다.</li>
+    <li>맨 위 상태가 <strong>실행 중</strong>으로 바뀌면 준비 완료입니다.</li>
+  </ol>
+  <div class="note warn">
+    <span class="note-t">재부팅하면 다시 시작해야 해요</span>
+    <p>폰을 다시 켜면 무선 디버깅과 Shizuku가 꺼집니다. 페어링은 남아 있으니, 나중에 Shizuku가 다시 필요할 때는 <strong>4단계(무선 디버깅 켜기) → 6단계(시작)</strong>만 하면 됩니다. 이미 설치한 아일랜드 앱은 Shizuku가 꺼져 있어도 그대로 동작합니다.</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="step" id="s7">
+  <div class="step-head"><span class="num">7</span><h2>아일랜드 APK 받기</h2></div>
+  <p>아래 버튼으로 최신 버전 설치 파일(<code>dynamic-island.apk</code>)을 받습니다. 보통 <strong>내 파일 › 다운로드</strong> 폴더에 저장됩니다.</p>
+  <a class="btn big" href="https://github.com/ruru12p/dynamic-island-releases/releases/latest/download/dynamic-island.apk">최신 APK 내려받기</a>
+  <p class="sub">다른 버전이나 변경 내역은 <a href="https://github.com/ruru12p/dynamic-island-releases/releases" target="_blank" rel="noopener">릴리스 목록</a>에서 볼 수 있습니다. 다운로드가 끝나고 알림을 눌러도 설치는 막히니, 파일을 열지 말고 다음 단계로 넘어가세요.</p>
+</section>
+
+<!-- 8 -->
+<section class="step" id="s8">
+  <div class="step-head"><span class="num">8</span><h2>Shizuku로 설치하기</h2></div>
+  <ol class="do">
+    <li><strong>Universal Installer</strong>를 엽니다. 처음이면 파일 접근 권한을 물으니 허용합니다.</li>
+    <li>앱 설정에서 <strong>설치 방식</strong>(Installer)을 <strong>Shizuku</strong>로 바꿉니다.</li>
+    <li>Shizuku 사용 권한을 묻는 창이 뜨면 <strong>허용</strong>(항상 허용)을 누릅니다.
+      <span class="sub">창이 안 뜨거나 Shizuku를 고를 수 없다면, 6단계로 돌아가 Shizuku가 ‘실행 중’인지 확인하세요.</span>
+    </li>
+    <li>다운로드 폴더에서 받은 <strong>dynamic-island.apk</strong>를 골라 <strong>설치</strong>합니다.</li>
+    <li>차단 창 없이 설치가 끝나면 성공입니다.</li>
+  </ol>
+  <div class="note warn">
+    <span class="note-t">“이 제한은 끌 수 없습니다” 창이 떴다면</span>
+    <p>설치 방식이 Shizuku가 아니라 기본 설치로 되어 있는 경우입니다. 2번(설치 방식)을 다시 확인하세요.</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="step" id="s9">
+  <div class="step-head"><span class="num">9</span><h2>앱 권한 켜기</h2><span class="once">처음 한 번</span></div>
+  <p>홈 화면의 <strong>아일랜드</strong> 앱을 열면 <strong>권한 → 업데이트 토큰 → 사용법</strong> 순서로 안내가 나옵니다. 안내대로 접근성, 알림 접근, 배터리 최적화 제외를 켜 주세요.</p>
+  <div class="note info">
+    <span class="note-t">접근성 스위치가 회색으로 막혀 있다면</span>
+    <ol class="do">
+      <li>먼저 접근성 화면에서 아일랜드를 한 번 켜 보세요. ‘제한된 설정’ 안내가 뜨면 <strong>확인</strong>을 누릅니다. 이걸 한 번 봐야 다음 메뉴가 생깁니다.
+        <div class="path"><span>설정</span><i>›</i><span>접근성</span><i>›</i><span>설치된 앱</span><i>›</i><span>아일랜드</span></div>
+      </li>
+      <li>앱 정보로 갑니다. 홈 화면에서 아일랜드 아이콘을 길게 눌러 ⓘ를 눌러도 됩니다.
+        <div class="path"><span>설정</span><i>›</i><span>애플리케이션</span><i>›</i><span>아일랜드</span></div>
+      </li>
+      <li>오른쪽 위 <strong>⋮</strong> → <strong>제한된 설정 허용</strong>을 누르고 잠금화면 인증을 합니다.</li>
+      <li>접근성으로 돌아가 아일랜드를 켜고 <strong>허용</strong>합니다.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="step" id="s10">
+  <div class="step-head"><span class="num">10</span><h2>무선 디버깅 끄기</h2></div>
+  <p>설치가 끝났으면 보안을 위해 무선 디버깅을 꺼 주세요. 꺼도 아일랜드 앱을 쓰는 데는 아무 지장이 없습니다.</p>
+  <div class="path"><span>설정</span><i>›</i><span>개발자 옵션</span><i>›</i><span>무선 디버깅</span><i>›</i><span>스위치 끄기</span></div>
+  <p>3단계에서 껐던 <strong>보안 위험 자동 차단</strong>도 다시 켜 두세요. 이미 설치한 아일랜드 앱은 그대로 동작합니다.</p>
+  <div class="path"><span>설정</span><i>›</i><span>보안 및 개인정보 보호</span><i>›</i><span>보안 위험 자동 차단</span><i>›</i><span>켜기</span></div>
+  <p class="sub">은행·결제 앱이 ‘개발자 옵션이 켜져 있다’며 경고하면 개발자 옵션 맨 위 스위치도 꺼 두세요. 다음에 필요할 때 다시 켜면 됩니다.</p>
+</section>
+
+<div class="note ok">
+  <span class="note-t">업데이트는 앱 안에서</span>
+  <p>한 번 설치한 뒤에는 아일랜드 앱의 <strong>설정 › 업데이트 › 확인</strong>으로 새 버전을 받아 설치할 수 있습니다. 이때는 Shizuku나 무선 디버깅이 필요 없습니다.</p>
+</div>
+
+<h2 class="part">잘 안 될 때</h2>
+
+<details>
+  <summary>Shizuku 알림이 계속 ‘페어링 서비스 검색 중’이에요</summary>
+  <div>
+    <p>Shizuku가 뒤에서 네트워크를 쓰지 못하는 경우가 많습니다.</p>
+    <div class="path"><span>설정</span><i>›</i><span>애플리케이션</span><i>›</i><span>Shizuku</span><i>›</i><span>배터리</span><i>›</i><span>제한 없음</span></div>
+    <p>그래도 안 되면 무선 디버깅 스위치를 껐다 켜고, VPN이나 ‘사설 DNS’를 쓰고 있다면 잠시 끄세요. 공용 Wi‑Fi는 기기끼리 찾는 기능을 막아 두는 경우가 많으니 집 Wi‑Fi나 다른 폰의 핫스팟에서 해 보세요.</p>
+  </div>
+</details>
+<details>
+  <summary>Shizuku 알림이 아예 안 보여요</summary>
+  <div>
+    <p>알림 권한이 꺼져 있는 경우입니다.</p>
+    <div class="path"><span>설정</span><i>›</i><span>애플리케이션</span><i>›</i><span>Shizuku</span><i>›</i><span>알림</span><i>›</i><span>알림 허용</span></div>
+  </div>
+</details>
+<details>
+  <summary>코드를 입력했는데 실패해요</summary>
+  <div>
+    <p>코드를 넣기 전에 페어링 코드 창이 닫혔을 가능성이 큽니다. 5단계를 처음부터 다시 하되, 창을 띄운 채로 <strong>알림창만 내려서</strong> 입력하세요. 코드는 창을 열 때마다 새로 바뀝니다.</p>
+  </div>
+</details>
+<details>
+  <summary>‘시작’을 눌렀는데 실행 중이 안 돼요</summary>
+  <div>
+    <p>무선 디버깅 스위치가 켜져 있는지 확인하고, 껐다 켠 뒤 다시 <strong>시작</strong>을 누르세요. 계속 안 되면 무선 디버깅 세부 화면의 ‘페어링된 기기’에서 Shizuku를 지우고 5단계부터 다시 합니다.</p>
+  </div>
+</details>
+<details>
+  <summary>PC가 있다면: 명령어로 설치하기</summary>
+  <div>
+    <p>Shizuku 대신 PC에서 같은 무선 디버깅으로 설치할 수도 있습니다. PC와 폰이 같은 Wi‑Fi에 있어야 하고, PC에 <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Android SDK Platform‑Tools</a>가 필요합니다.</p>
+    <ol class="do">
+      <li>폰에서 1·3·4단계를 하고 ‘페어링 코드로 기기 페어링’ 창을 엽니다.</li>
+      <li>PC 터미널에서 창에 보이는 주소와 코드로 페어링합니다.</li>
+    </ol>
+<pre>adb pair 192.168.0.23:37105      # 창의 IP:포트, 이어서 6자리 코드 입력
+adb connect 192.168.0.23:41235   # 무선 디버깅 화면 위쪽의 IP 주소 및 포트
+adb install "dynamic-island.apk"</pre>
+    <p class="sub">페어링용 포트와 연결용 포트는 서로 다릅니다. 숫자는 예시입니다.</p>
+  </div>
+</details>
+
+<div class="note warn">
+  <span class="note-t">안전하게 쓰기</span>
+  <p>이 방법은 보이스피싱 차단을 거치지 않고 앱을 설치합니다. 여기서 안내한 아일랜드 APK처럼 출처를 아는 파일만 설치하고, 모르는 앱이 Shizuku 권한을 요청하면 거부하세요. 무선 디버깅은 쓸 때만 켜 두세요.</p>
+</div>
+
+<footer>Galaxy Dynamic Island 베타 · 삼성 갤럭시 안드로이드 13(One UI 5) 기준. 다른 버전에서는 메뉴 이름이 조금 다를 수 있습니다.</footer>
+
+</div>
+</body>
+</html>
