@@ -185,6 +185,10 @@ section.step.cur.back { animation-name: cardBack; }
 .kbd2 { position: absolute; left: 0; right: 0; bottom: 0; background: #eef0f8; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; }
 .kbd2 span { background: #fff; border-radius: 6px; padding: 7px 0; text-align: center; font: 600 10px/1 var(--font-body); color: #222; }
 
+section.upd { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 20px 16px 18px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
+section.upd .num { font-size: 17px; }
+.upd .dlg .tap { display: block; }
+
 /* 순서 지도 */
 .map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .map a { text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; }
@@ -869,6 +873,93 @@ footer { color: var(--ink-2); font-size: 13px; padding-top: 8px; text-align: cen
   <p>앞으로 새 버전은 앱 안 <strong>설정 › 업데이트 › 확인</strong>으로 받을 수 있어요. 이때는 Shizuku도 무선 디버깅도 필요 없어요.</p>
   <button class="btn ghost" type="button" id="restart">처음부터 다시 보기</button>
 </div>
+
+<section class="upd" id="update">
+  <div class="step-head"><span class="num" style="background:linear-gradient(100deg,#2fb57c,#2f8ff0 55%,#8a64ee)">⟳</span><h2>업데이트하는 법</h2><span class="once">설치한 다음부터</span></div>
+  <p class="goal"><b>한 번 설치한 뒤에는</b> 앱 안에서 바로 업데이트해요. Shizuku도 무선 디버깅도 필요 없어요.</p>
+  <div class="seq">
+    <div class="shot">
+      <div class="phone"><div class="scr" style="background:#06070a;color:#eef1f6">
+        <div class="sb" style="color:#8b93a3"><span>12:50</span><span>▲ ▮</span></div>
+        <div class="shade" style="background:rgba(0,0,0,.45)"></div>
+        <div class="dlg" style="top:70px;bottom:auto;background:#101217;color:#eef1f6;box-shadow:0 0 0 1px rgba(57,155,250,.5)">
+          <span style="margin:2px auto 0;width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#35c98a,#399bfa,#9875f5);display:grid;place-items:center;color:#fff;font-weight:700">⟳</span>
+          <b class="h" style="color:#eef1f6">업데이트를 설치할 수 있습니다!</b>
+          <span class="grad" style="font:700 11px/1.2 var(--font-head)">v2.0.2 릴리즈</span>
+          <p style="color:#8b93a3">바뀐 점 한 줄이 여기에 보여요.</p>
+          <span class="tap" style="display:block;margin:4px 0 0;padding:8px;border-radius:10px;background:linear-gradient(100deg,#399bfa,#9875f5);color:#fff;font:700 10.5px/1 var(--font-body);position:relative">지금 설치<span class="tip r">눌러요</span></span>
+          <span style="font:600 10px/1 var(--font-body);color:#8b93a3;padding:6px">나중에</span>
+        </div>
+      </div></div>
+      <p class="cap"><b>1</b><span>새 버전이 있으면 DropLet을 열 때 창이 떠요 → <strong>지금 설치</strong></span></p>
+    </div>
+    <div class="shot">
+      <div class="phone"><div class="scr" style="background:#06070a;color:#eef1f6">
+        <div class="sb" style="color:#8b93a3"><span>12:50</span><span>▲ ▮</span></div>
+        <div class="at" style="color:#8b93a3;font-size:10px;font-weight:600">업데이트</div>
+        <div class="grp" style="background:#101217"><div class="row" style="border-color:#1c1f26"><div class="t" style="color:#eef1f6">현재 버전 2.0.1<small style="color:#35c98a">새 버전 v2.0.2 · 18.7MB</small></div><span class="pills"><span class="tap" style="background:rgba(53,201,138,.18);color:#35c98a">설치<span class="tip r" style="top:-15px;right:-8px">눌러요</span></span></span></div>
+        <div class="row" style="border-color:#1c1f26"><div class="t" style="color:#eef1f6">새 버전 알림<small style="color:#8b93a3">6시간마다 확인해서 알려 줘요</small></div><span class="sw on"></span></div></div>
+        <p style="font-size:9px;color:#8b93a3;padding:6px 14px;line-height:1.5">창이 안 뜨면: DropLet → 맨 아래 <b style="color:#eef1f6">업데이트</b> → <b style="color:#eef1f6">확인</b> → <b style="color:#eef1f6">설치</b></p>
+      </div></div>
+      <p class="cap"><b>2</b><span>창이 안 뜨면 설정 맨 아래 <strong>업데이트 › 확인 › 설치</strong></span></p>
+    </div>
+    <div class="shot">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>12:51</span><span>▲ ▮</span></div>
+        <div class="shade" style="background:rgba(0,0,0,.4)"></div>
+        <div class="dlg lft"><b class="h" style="font-size:12.5px">앱을 업데이트하시겠습니까?</b>
+          <p style="display:flex;align-items:center;gap:8px;color:var(--scr-ink);font-size:11px;margin:10px 0"><img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23000%27/%3E%3Cpath d=%27M38 14c-6 0-8 8-14 12-6 4-10 10-8 18 3 9 14 11 22 7s12-12 10-20c-1-5-5-8-6-11-1-3 1-6-4-6z%27 fill=%27%23399bfa%27/%3E%3C/svg%3E" width="20" height="20" alt="">Galaxy DropLet</p>
+          <div class="acts"><span class="no">취소</span><span class="tap">업데이트<span class="tip t">눌러요</span></span></div></div>
+      </div></div>
+      <p class="cap"><b>3</b><span>“앱을 업데이트하시겠습니까?” → <strong>업데이트</strong></span></p>
+    </div>
+    <div class="shot">
+      <div class="phone"><div class="scr" style="background:#2a2b30">
+        <div class="sb" style="color:#9aa"><span>12:51</span><span>▲ ▮</span></div>
+        <div class="dlg" style="top:40px;bottom:auto;background:#35363b;color:#f1f1f4;gap:8px">
+          <span style="font-size:18px;color:#8ab4ff">⛨</span>
+          <span style="font-size:9.5px;color:#d0d2d8">Google Play 프로텍트</span>
+          <b class="h" style="font-size:14px;color:#f1f1f4">앱 검사 권장됨</b>
+          <p style="color:#c9cbd1">Play 프로텍트에서 검사한 적이 없는 앱입니다. …</p>
+          <span class="tap" style="font:600 10px/1 var(--font-body);color:#e8eaed;padding:6px;border-radius:8px;position:relative">세부정보 더보기 ∨<span class="tip r">먼저 이것</span></span>
+          <span style="display:block;padding:8px;border-radius:999px;background:#8ab4f8;color:#1b2a4a;font:700 10px/1 var(--font-body)">앱 검사</span>
+          <span style="display:block;padding:8px;border-radius:999px;background:#8ab4f8;color:#1b2a4a;font:700 10px/1 var(--font-body)">앱 설치 안함</span>
+        </div>
+      </div></div>
+      <p class="cap"><b>4</b><span>Play 프로텍트 창이 뜨면 <strong>세부정보 더보기</strong></span></p>
+    </div>
+    <div class="shot">
+      <div class="phone"><div class="scr" style="background:#2a2b30">
+        <div class="sb" style="color:#9aa"><span>12:51</span><span>▲ ▮</span></div>
+        <div class="dlg" style="top:40px;bottom:auto;background:#35363b;color:#f1f1f4;gap:8px">
+          <b class="h" style="font-size:14px;color:#f1f1f4">앱 검사 권장됨</b>
+          <p style="color:#c9cbd1">검사를 완료하는 데 약간의 시간이 소요될 수 있습니다. …</p>
+          <span class="tap" style="font:700 10.5px/1 var(--font-body);color:#f1f1f4;padding:7px;border-radius:8px;position:relative">검사 없이 설치<span class="tip r">눌러요</span></span>
+          <span style="display:block;padding:8px;border-radius:999px;background:#8ab4f8;color:#1b2a4a;font:700 10px/1 var(--font-body)">앱 검사</span>
+          <span style="display:block;padding:8px;border-radius:999px;background:#8ab4f8;color:#1b2a4a;font:700 10px/1 var(--font-body)">앱 설치 안함</span>
+        </div>
+      </div></div>
+      <p class="cap"><b>5</b><span>펼쳐진 글 아래 <strong>검사 없이 설치</strong></span></p>
+    </div>
+    <div class="shot">
+      <div class="phone"><div class="scr" style="background:#06070a;color:#eef1f6">
+        <div class="sb" style="color:#8b93a3"><span>12:52</span><span>▲ ▮</span></div>
+        <div style="padding:14px 12px;display:flex;flex-direction:column;gap:7px">
+          <span style="align-self:flex-start;font:700 8.5px/1 var(--font-head);color:#35c98a;background:rgba(53,201,138,.14);padding:4px 8px;border-radius:999px">업데이트 완료</span>
+          <b class="grad" style="font:700 19px/1.2 var(--font-head)">DropLet 2.0.2</b>
+          <span style="font-size:10px;font-weight:600">이번 업데이트에서 바뀐 점이에요</span>
+          <span style="font-size:9px;color:#8b93a3">● 추가된 항목 · 수정된 항목 · 버그 개선</span>
+          <span style="height:22px;border-radius:8px;background:#101217"></span><span style="height:22px;border-radius:8px;background:#101217"></span>
+        </div>
+        <span style="position:absolute;left:12px;right:12px;bottom:14px;padding:9px;border-radius:12px;background:linear-gradient(100deg,#399bfa,#9875f5);color:#fff;font:700 10.5px/1 var(--font-body);text-align:center">시작하기</span>
+      </div></div>
+      <p class="cap"><b>6</b><span>설치가 끝나면 바뀐 점이 한 번 나와요 → <strong>시작하기</strong></span></p>
+    </div>
+  </div>
+  <p class="seq-hint">옆으로 넘겨 보세요 → (6장)</p>
+  <div class="note info"><span class="note-t">처음 업데이트할 때 한 번</span><p>“이 출처 허용”을 물으면 켜고 돌아와서 다시 <strong>지금 설치</strong>(또는 설치)를 눌러 주세요. 설정 · 권한 · 섬 위치는 업데이트해도 그대로예요.</p></div>
+  <div class="note warn"><span class="note-t">Play 프로텍트 창은 정상이에요</span><p>플레이스토어 밖에서 받은 앱을 업데이트하면 구글이 매번 띄우는 확인 창이에요. DropLet 앱 안 업데이트는 GitHub의 공식 파일만 받고, 같은 서명인지 확인한 뒤에만 설치해요.</p></div>
+</section>
 
 <h2 class="part">잘 안 될 때</h2>
 
