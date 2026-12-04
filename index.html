@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="ko">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DropLet 설치 가이드</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%2335C98A%27/%3E%3Cstop offset=%27.5%27 stop-color=%27%23399BFA%27/%3E%3Cstop offset=%271%27 stop-color=%27%239875F5%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%27M32 6C24 20 14 30 14 41a18 18 0 0 0 36 0C50 30 40 20 32 6z%27 fill=%27url(%23g)%27/%3E%3C/svg%3E">
 <meta name="description" content="Galaxy DropLet 앱을 폰 하나로 설치하는 방법 — 그림으로 한 단계씩">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,6 +121,70 @@ h1 { font-size: clamp(28px, 8vw, 34px); font-weight: 700; letter-spacing: -0.01e
 .progress .bar i { display: block; height: 100%; width: 0%; background: var(--brand); border-radius: 999px; transition: width .5s cubic-bezier(.3,1.3,.5,1); }
 .progress span { font: 600 13px/1 var(--font-head); color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
+/* 단계 카드: 지금 단계 카드 하나만. 완료 → 다음 카드가 아래에서 올라옴 */
+.stepper-top { position: sticky; top: 8px; z-index: 5; display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 8px; }
+.stepper-top .progress { position: static; }
+.dots { display: flex; justify-content: space-between; gap: 4px; padding: 0 4px; }
+.dots button { flex: 1; max-width: 34px; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-2);
+  font: 700 12px/1 var(--font-head); cursor: pointer; padding: 0; transition: transform .2s, background .3s, border-color .3s; }
+.dots button:disabled { cursor: default; opacity: .55; }
+.dots button.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+.dots button.cur { border: 0; background: var(--brand); color: #fff; transform: scale(1.12); box-shadow: 0 4px 14px rgba(57,155,250,.35); }
+.wrap section.step:not(.cur) { display: none; }
+section.step.cur { display: flex; animation: cardIn .5s cubic-bezier(.2,.9,.25,1.12) both; }
+section.step.cur.back { animation-name: cardBack; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(28px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes cardBack { from { opacity: 0; transform: translateY(-22px) scale(.97); } to { opacity: 1; transform: none; } }
+.grpchip { font: 700 11px/1 var(--font-head); letter-spacing: .1em; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 5px 10px; align-self: flex-start; }
+.cardnav { display: flex; gap: 8px; align-items: stretch; }
+.cardnav .prev { flex: none; background: transparent; border: 1.5px solid var(--line); color: var(--ink-2); border-radius: 14px; padding: 0 14px; font: 600 14px/1 var(--font-head); cursor: pointer; }
+.cardnav .prev:disabled { visibility: hidden; }
+.finish[hidden] { display: none; }
+.finish { animation: cardIn .6s cubic-bezier(.2,.9,.25,1.12) both; }
+
+.intro .lede { text-align: center; }
+.why-in { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+.why-in h2 { font-size: 18px; }
+
+/* Shizuku 실제 화면 (13.6) */
+.scr.sz { background: #f7f7fb; color: #1b1c22; }
+.sz-top { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px 8px; }
+.sz-top b { font: 600 15px/1.2 var(--font-head); }
+.sz-top span { font-size: 11px; color: #333; letter-spacing: .2em; }
+.sz-card { background: #e9ecf7; border-radius: 16px; margin: 0 8px 7px; padding: 10px; display: flex; flex-direction: column; gap: 6px; position: relative; }
+.sz-card.row1, .sz-card .row1 { flex-direction: row; align-items: center; gap: 9px; font-size: 11px; font-weight: 600; }
+.sz-card p { font-size: 8.5px; line-height: 1.45; color: #2d2f38; }
+.sz-card.red { background: #f9dfdc; }
+.sz-card.red p { color: #3b0f0a; }
+.sz-card.grey { background: #e2e4ec; }
+.sz-ic { width: 24px; height: 24px; border-radius: 50%; background: #d4e0fb; color: #2547a8; display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none; }
+.sz-btn { align-self: flex-start; background: #3d7bf7; color: #fff; font: 700 9.5px/1 var(--font-body); padding: 8px 12px; border-radius: 999px; position: relative; }
+.sz-btn.redb { background: #b3261e; }
+.sz-steps { padding: 4px 12px; display: flex; flex-direction: column; gap: 7px; }
+.sz-steps p { font-size: 8.5px; line-height: 1.45; }
+.banner { position: absolute; left: 8px; right: 8px; top: 22px; z-index: 3; background: #000; color: #fff; border-radius: 16px; padding: 8px 10px; display: flex; flex-direction: column; gap: 3px; box-shadow: 0 0 0 1px rgba(57,155,250,.6); }
+.banner .from { font-size: 8.5px; color: #c9ccd6; display: flex; gap: 5px; align-items: center; }
+.banner .from i, .nic { width: 12px; height: 12px; border-radius: 50%; background: #5c6bc0; display: inline-block; flex: none; }
+.banner b { font-size: 10.5px; }
+.sec-l { font-size: 9px; color: var(--scr-ink2); padding: 2px 16px 4px; }
+.dlg.lft { text-align: left; }
+.dlg.lft .v { color: var(--scr-ink); font-size: 10px; }
+.dlg .chk { display: flex; align-items: center; gap: 6px; color: var(--scr-ink); font-size: 9.5px; }
+.dlg .chk i { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--scr-ink2); display: inline-block; }
+.scr.shadebg { background: linear-gradient(#7d808a, #9a9ca4); }
+.ncard { margin: 6px 8px 0; background: rgba(240,240,244,.92); color: #16171b; border-radius: 18px; padding: 10px; display: flex; align-items: center; gap: 8px; position: relative; }
+.ncard.col { flex-direction: column; align-items: stretch; gap: 10px; }
+.nhead { display: flex; align-items: center; gap: 8px; }
+.nic { width: 22px; height: 22px; }
+.nt { flex: 1; font-size: 10px; line-height: 1.35; }
+.nt small { display: block; font-size: 8.5px; color: #555; }
+.chev { font-size: 12px; color: #444; padding: 2px 6px; border-radius: 8px; position: relative; }
+.nact { align-self: center; font: 700 10.5px/1 var(--font-body); padding: 7px 12px; border-radius: 10px; position: relative; }
+.inbar { margin: 0 -10px; background: #3f51b5; color: #fff; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; font: 500 12px/1 var(--font-mono); position: relative; }
+.inbar b { font: 700 10px/1 var(--font-body); padding: 4px 6px; border-radius: 6px; position: relative; color: #e8eaff; }
+.kbd2 { position: absolute; left: 0; right: 0; bottom: 0; background: #eef0f8; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; }
+.kbd2 span { background: #fff; border-radius: 6px; padding: 7px 0; text-align: center; font: 600 10px/1 var(--font-body); color: #222; }
+
 /* 순서 지도 */
 .map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .map a { text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; }
@@ -149,9 +215,9 @@ ol.do > li::before { content: counter(d); width: 24px; height: 24px; border-radi
 .path span { background: var(--accent-soft); color: var(--ink); border-radius: 8px; padding: 2px 9px; font-size: 14px; font-weight: 500; }
 .path i { font-style: normal; color: var(--ink-2); padding: 0 3px; font-size: 13px; }
 
-.donebtn { align-self: stretch; background: transparent; border: 1.5px dashed var(--line); color: var(--ink-2); border-radius: 14px; padding: 11px; font: 600 15px/1 var(--font-head); cursor: pointer; }
-.donebtn:hover { border-color: var(--ok); color: var(--ok); }
-section.step.done .donebtn { border-style: solid; border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+.donebtn { flex: 1; background: linear-gradient(100deg, #2fb57c, #2f8ff0 55%, #8a64ee); border: 0; color: #fff; border-radius: 14px; padding: 15px 12px; font: 700 16px/1.2 var(--font-head); cursor: pointer; box-shadow: 0 6px 18px rgba(47,143,240,.25); }
+.donebtn:hover { filter: brightness(1.06); }
+.donebtn:active { transform: scale(.98); }
 
 /* ---------- 폰 그림 ---------- */
 .seq { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 4px 16px 10px; scrollbar-width: thin; }
@@ -285,15 +351,26 @@ footer { color: var(--ink-2); font-size: 13px; padding-top: 8px; text-align: cen
   <div class="logo" aria-hidden="true"><span class="drop"></span><span class="isl"></span><span class="rip"></span></div>
   <span class="kicker">GALAXY DROPLET</span>
   <h1><span class="grad">DropLet</span> 설치 가이드</h1>
+</header>
+
+
+<div class="stepper-top" id="top">
+  <div class="progress" role="status" aria-live="polite"><div class="bar"><i id="pbar"></i></div><span id="ptext">시작 전 · 10단계</span></div>
+  <div class="dots" id="dots" aria-label="단계 바로가기"></div>
+</div>
+
+
+
+<!-- 0: 시작 전 -->
+<section class="step intro" id="s0">
   <p class="lede">그림을 보면서 한 단계씩 따라 하면 돼요.<br>PC 없이 폰 하나로, 처음 한 번만 하면 끝이에요.</p>
   <div class="facts">
     <div class="fact"><b>15분</b><span>처음 한 번<br>걸리는 시간</span></div>
     <div class="fact"><b>Wi‑Fi</b><span>집 Wi‑Fi에<br>연결해 두기</span></div>
     <div class="fact"><b>갤럭시</b><span>안드로이드 13<br>이상</span></div>
   </div>
-</header>
+  <div class="why-in">
 
-<div class="why">
   <h2>왜 그냥 설치하면 안 되나요?</h2>
   <p style="font-size:15px">DropLet은 카메라 구멍 위에 섬을 그리려고 <strong>접근성 권한</strong>을 써요. 국내 갤럭시는 보이스피싱을 막으려고, 스토어 밖에서 받은 이런 앱을 자동으로 막아요. 그래서 <strong>무선 디버깅 + Shizuku</strong>라는 개발자용 길로 설치해요.</p>
   <div class="paths">
@@ -307,18 +384,9 @@ footer { color: var(--ink-2); font-size: 13px; padding-top: 8px; text-align: cen
     </div>
   </div>
   <p style="font-size:13px;color:var(--ink-2)">개발자가 PC로 앱을 설치하는 것과 같은 방식이라 막히지 않아요. 아직 베타라 플레이스토어에 없어서 쓰는 방법이에요.</p>
-</div>
-
-<div class="progress" role="status" aria-live="polite"><div class="bar"><i id="pbar"></i></div><span id="ptext">0 / 10 단계</span></div>
-
-<nav class="map" aria-label="순서">
-  <a href="#s1"><em>준비</em><b>1 – 3</b><span>개발자 옵션 · 앱 2개 받기 · 자동 차단 끄기</span></a>
-  <a href="#s4"><em>연결</em><b>4 – 6</b><span>무선 디버깅 · 페어링 · Shizuku 시작</span></a>
-  <a href="#s7"><em>설치</em><b>7 – 10</b><span>DropLet 받기 · 설치 · 권한 · 정리</span></a>
-</nav>
-
-<!-- =================== 준비 =================== -->
-<h2 class="part">준비</h2>
+  </div>
+  <button class="donebtn" type="button" data-step="0">시작하기</button>
+</section>
 
 <!-- 1 -->
 <section class="step" id="s1">
@@ -424,7 +492,7 @@ footer { color: var(--ink-2); font-size: 13px; padding-top: 8px; text-align: cen
 </section>
 
 <!-- =================== 연결 =================== -->
-<h2 class="part">연결</h2>
+
 
 <!-- 4 -->
 <section class="step" id="s4">
@@ -435,28 +503,30 @@ footer { color: var(--ink-2); font-size: 13px; padding-top: 8px; text-align: cen
       <div class="phone"><div class="scr">
         <div class="sb"><span>12:32</span><span>▲ ▮</span></div>
         <div class="at">개발자 옵션</div>
-        <div class="grp"><div class="row"><div class="t">사용 중</div><span class="sw on"></span></div></div>
-        <div class="grp"><div class="row dim"><div class="t">메모리<small>디버깅</small></div></div><div class="row tap"><div class="t">USB 디버깅<small>USB가 연결되면 디버그 모드</small></div><span class="sw on"></span><span class="tip r">켜기</span></div></div>
-        <div class="grp"><div class="row"><div class="t">무선 디버깅</div><span class="vl"></span><span class="sw"></span></div></div>
+        <div class="sec-l">디버깅</div>
+        <div class="grp"><div class="row tap"><div class="t">USB 디버깅<small>USB가 연결된 경우 디버그 모드 사용</small></div><span class="sw on"></span><span class="tip r">켜기</span></div>
+        <div class="row"><div class="t">무선 디버깅<small>Wi‑Fi가 연결되었을 때 디버그 모드 사용</small></div><span class="vl"></span><span class="sw"></span></div></div>
       </div></div>
-      <p class="cap"><b>1</b><span>설정 맨 아래 <strong>개발자 옵션</strong> → <strong>USB 디버깅</strong> 켜기</span></p>
+      <p class="cap"><b>1</b><span>설정 맨 아래 <strong>개발자 옵션</strong> → ‘디버깅’의 <strong>USB 디버깅</strong> 켜기</span></p>
     </div>
     <div class="shot">
       <div class="phone"><div class="scr">
         <div class="sb"><span>12:32</span><span>▲ ▮</span></div>
-        <div class="at">개발자 옵션</div>
-        <div class="grp"><div class="row"><div class="t">USB 디버깅</div><span class="sw on"></span></div></div>
-        <div class="grp"><div class="row"><div class="t">무선 디버깅<small>Wi‑Fi에 연결되면 디버그 모드</small></div><span class="vl"></span><span class="sw on tap" style="border-radius:999px"></span></div></div>
-        <span class="dot" style="right:9px;top:118px"></span>
-        <div class="dlg"><b class="h">이 네트워크에서 무선 디버깅을 허용할까요?</b><p>네트워크 이름: 우리집 Wi‑Fi</p><div class="acts"><span class="no">취소</span><span class="tap">허용<span class="tip t">눌러요</span></span></div></div>
+        <div class="at dim">개발자 옵션</div>
+        <div class="grp dim"><div class="row"><div class="t">USB 디버깅</div><span class="sw on"></span></div><div class="row"><div class="t">무선 디버깅</div><span class="vl"></span><span class="sw on"></span></div></div>
+        <div class="shade" style="background:rgba(0,0,0,.25)"></div>
+        <div class="dlg lft" style="bottom:auto;top:96px"><b class="h">이 네트워크에서 무선 디버깅을 허용하시겠습니까?</b>
+          <p>네트워크 이름(SSID)<br><span class="v">"우리집_WiFi"</span></p><p>Wi‑Fi 주소(BSSID)<br><span class="v">aa:bb:cc:dd:ee:ff</span></p>
+          <p class="chk"><i></i>이 네트워크에서 항상 허용</p>
+          <div class="acts"><span class="no">취소</span><span class="tap">허용<span class="tip t">눌러요</span></span></div></div>
       </div></div>
-      <p class="cap"><b>2</b><span><strong>무선 디버깅 스위치</strong>를 켜고 → <strong>허용</strong></span></p>
+      <p class="cap"><b>2</b><span><strong>무선 디버깅 스위치</strong>를 켜면 이 창이 떠요 → <strong>허용</strong></span></p>
     </div>
   </div>
   <p class="seq-hint">옆으로 넘겨 보세요 →</p>
   <ol class="do">
-    <li><div>설정 → 맨 아래 <strong>개발자 옵션</strong>에서 <strong>USB 디버깅</strong>을 켜요. 경고 창은 <strong>확인</strong>.</div></li>
-    <li><div>조금 아래 <strong>무선 디버깅</strong>의 <strong>오른쪽 스위치</strong>를 켜고 <strong>허용</strong>을 눌러요.
+    <li><div>설정 → 맨 아래 <strong>개발자 옵션</strong> → ‘디버깅’ 묶음의 <strong>USB 디버깅</strong>을 켜요. 경고 창은 <strong>확인</strong>.</div></li>
+    <li><div>바로 아래 <strong>무선 디버깅</strong>의 <strong>오른쪽 스위치</strong>를 켜고, “이 네트워크에서 무선 디버깅을 허용하시겠습니까?” 창에서 <strong>허용</strong>.
       <span class="sub">집 Wi‑Fi라면 ‘이 네트워크에서 항상 허용’을 체크해도 돼요. 카페·회사 Wi‑Fi에서는 체크하지 마세요.</span></div></li>
   </ol>
   <div class="note info"><span class="note-t">스위치와 글자는 다르게 동작해요</span><p><strong>스위치</strong> = 켜고 끄기. <strong>‘무선 디버깅’ 글자</strong> = 세부 화면 열기(다음 단계에서 써요).</p></div>
@@ -465,65 +535,116 @@ footer { color: var(--ink-2); font-size: 13px; padding-top: 8px; text-align: cen
 
 <!-- 5 -->
 <section class="step" id="s5">
-  <div class="step-head"><span class="num"><b>5</b></span><h2>Shizuku와 짝짓기 (페어링)</h2><span class="once">처음 한 번</span></div>
-  <p class="goal"><b>끝나면</b> Shizuku가 폰의 무선 디버깅에 연결할 수 있어요. 가장 헷갈리는 단계라 그림 5장으로 나눴어요.</p>
-  <div class="note warn"><span class="note-t">핵심 하나만 기억하세요</span><p>숫자 6자리가 뜬 창은 <strong>절대 닫지 말고</strong>, 그 위에서 <strong>알림창만 내려서</strong> 숫자를 입력해요. 창을 닫으면 숫자가 바로 무효가 돼요.</p></div>
+  <div class="step-head"><span class="num"><b>5</b></span><h2>Shizuku와 페어링</h2><span class="once">처음 한 번</span></div>
+  <p class="goal"><b>끝나면</b> Shizuku가 폰의 무선 디버깅에 연결할 수 있어요. 가장 헷갈리는 단계라 실제 화면 그대로 10장으로 나눴어요.</p>
+  <div class="note warn"><span class="note-t">핵심 두 가지</span><p>① 숫자 6자리 창은 <strong>절대 닫지 말고</strong>, 그 위에서 <strong>알림창만 내려서</strong> 입력해요. ② 알림은 처음에 접혀 있어요. 오른쪽 <strong>∨</strong>를 눌러야 <strong>페어링 코드 입력</strong> 버튼이 보여요.</p></div>
   <div class="seq">
     <div class="shot">
-      <div class="phone"><div class="scr">
+      <div class="phone"><div class="scr sz">
         <div class="sb"><span>12:33</span><span>▲ ▮</span></div>
-        <div class="appbar"><span class="ai" style="background:linear-gradient(135deg,#3f7cf0,#26a6c9)">S</span><b>Shizuku</b></div>
-        <div class="card"><div class="state"><span class="lamp" style="background:#9aa1ad">!</span><div><div class="h">실행 중이 아님</div><p>Shizuku가 꺼져 있어요</p></div></div></div>
-        <div class="card"><div class="h">무선 디버깅으로 시작</div><p>안드로이드 11 이상. 처음 한 번 페어링이 필요해요.</p><div class="pills"><span class="tap">페어링<span class="tip b">눌러요</span></span><span>시작</span></div></div>
+        <div class="sz-top"><b>Shizuku</b><span>⚙ ⋮</span></div>
+        <div class="sz-card row1"><span class="sz-ic">!</span><span>Shizuku가 실행 중이 아닙니다</span></div>
+        <div class="sz-card"><div class="row1"><span class="sz-ic">▼</span><span>무선 디버깅으로 시작</span></div>
+          <p>Android 11 또는 그 이상 버전에서는 컴퓨터에 연결하지 않아도 무선 디버깅을 활성화하여 기기에서 직접 Shizuku를 시작할 수 있습니다.</p>
+          <span class="sz-btn">↗ 단계별 가이드</span><span class="sz-btn tap">⛓ 페어링<span class="tip r" style="right:-62px;top:6px">눌러요</span></span><span class="sz-btn">▶ 시작</span></div>
       </div></div>
-      <p class="cap"><b>1</b><span>Shizuku 앱 → <strong>페어링</strong><br>(알림 권한을 물으면 <strong>허용</strong>)</span></p>
+      <p class="cap"><b>1</b><span>Shizuku 앱 → 파란 버튼 중 가운데 <strong>페어링</strong></span></p>
+    </div>
+    <div class="shot">
+      <div class="phone"><div class="scr sz">
+        <div class="sb"><span>12:33</span><span>▲ ▮</span></div>
+        <div class="sz-top"><b>← 페어링</b></div>
+        <div class="sz-card red"><p><b>ⓘ</b> 페어링 프로세스에서는 Shizuku의 알림과 상호 작용해야 합니다. Shizuku가 알림을 게시하도록 허용하십시오.</p><span class="sz-btn redb tap">↗ 알림 옵션<span class="tip b">눌러요</span></span></div>
+      </div></div>
+      <p class="cap"><b>2</b><span>빨간 상자가 보이면 <strong>알림 옵션</strong><br>(없으면 4번 그림으로)</span></p>
     </div>
     <div class="shot">
       <div class="phone"><div class="scr">
         <div class="sb"><span>12:33</span><span>▲ ▮</span></div>
-        <div class="at">무선 디버깅</div>
-        <div class="grp"><div class="row"><div class="t">사용 중</div><span class="sw on"></span></div></div>
+        <div class="at">‹ Shizuku</div>
+        <div class="grp"><div class="row tap"><div class="t" style="font-weight:700">알림 허용</div><span class="sw on"></span><span class="tip r">켜기</span></div></div>
+        <p style="font-size:9.5px;color:var(--scr-ink2);padding:4px 14px">켠 다음 ‹ 뒤로 가기</p>
+      </div></div>
+      <p class="cap"><b>3</b><span><strong>알림 허용</strong> 켜고 → 뒤로</span></p>
+    </div>
+    <div class="shot">
+      <div class="phone"><div class="scr sz">
+        <div class="sb"><span>12:34</span><span>▲ ▮</span></div>
+        <div class="banner"><span class="from"><i></i>Shizuku · 지금</span><b>페어링 서비스 검색중</b></div>
+        <div class="sz-top"><b>← 페어링</b></div>
+        <div class="sz-card grey"><p>🔔 Shizuku의 알림이 페어링을 완료하는 데 도움이 될 수도 있습니다.</p></div>
+        <div class="sz-steps"><p><b>①</b> "개발자 옵션" - "무선 디버깅"을 선택합니다. "페어링 코드로 장치 페어링"을 탭하면 6자리 코드가 표시됩니다.</p>
+          <span class="sz-btn tap">↗ 개발자 옵션<span class="tip r" style="right:-60px;top:6px">눌러요</span></span>
+          <p><b>②</b> 알림에 코드를 입력하면 페어링이 완료됩니다.</p><p><b>③</b> Shizuku로 돌아가서 Shizuku를 시작하세요.</p></div>
+      </div></div>
+      <p class="cap"><b>4</b><span>설명 화면의 <strong>개발자 옵션</strong> 버튼</span></p>
+    </div>
+    <div class="shot">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>12:34</span><span>▲ ▮</span></div>
+        <div class="at">개발자 옵션</div>
+        <div class="sec-l">디버깅</div>
+        <div class="grp"><div class="row"><div class="t">USB 디버깅</div><span class="sw on"></span></div>
+          <div class="row"><div class="t tap" style="padding:3px 4px;margin:-3px -4px">무선 디버깅<small>Wi‑Fi가 연결되었을 때 디버그 모드 사용</small><span class="tip b" style="bottom:-26px">글자를 눌러요</span></div><span class="vl"></span><span class="sw on"></span></div></div>
+      </div></div>
+      <p class="cap"><b>5</b><span>‘무선 디버깅’ <strong>글자</strong>를 눌러 들어가요<br>(스위치 말고!)</span></p>
+    </div>
+    <div class="shot">
+      <div class="phone"><div class="scr">
+        <div class="sb"><span>12:34</span><span>▲ ▮</span></div>
+        <div class="at">‹ 무선 디버깅</div>
+        <div class="grp" style="background:color-mix(in srgb,var(--scr-card) 60%,#b9bdd8)"><div class="row"><div class="t">사용 중</div><span class="sw on"></span></div></div>
         <div class="grp"><div class="row"><div class="t">기기 이름<small>Galaxy Z Fold</small></div></div><div class="row"><div class="t">IP 주소 및 포트<small>192.168.0.23:41235</small></div></div></div>
-        <div class="grp"><div class="row"><div class="t">QR 코드로 기기 페어링</div></div><div class="row tap"><div class="t">페어링 코드로 기기 페어링</div><span class="tip r">눌러요</span></div></div>
+        <div class="grp"><div class="row"><span class="ic" style="background:none;color:#0f8a6a">▦</span><div class="t">QR 코드로 기기 페어링</div></div>
+          <div class="row tap"><span class="ic" style="background:none;color:#0f8a6a">***</span><div class="t">페어링 코드로 기기 페어링<small>6자리 코드를 사용하여 새 기기 페어링</small></div><span class="tip r">눌러요</span></div></div>
       </div></div>
-      <p class="cap"><b>2</b><span>설정 → 개발자 옵션 → <strong>‘무선 디버깅’ 글자</strong> → <strong>페어링 코드로 기기 페어링</strong></span></p>
+      <p class="cap"><b>6</b><span><strong>페어링 코드로 기기 페어링</strong></span></p>
     </div>
     <div class="shot">
       <div class="phone"><div class="scr">
-        <div class="sb"><span>12:34</span><span>▲ ▮</span></div>
-        <div class="at dim">무선 디버깅</div>
+        <div class="sb"><span>12:35</span><span>▲ ▮</span></div>
+        <div class="at dim">‹ 무선 디버깅</div>
         <div class="grp dim"><div class="row"><div class="t">사용 중</div><span class="sw on"></span></div></div>
-        <div class="shade"></div>
-        <div class="pull"><span>위에서 아래로 쓸기</span><i>↓</i></div>
-        <div class="dlg"><b class="h">기기와 페어링</b><p>Wi‑Fi 페어링 코드</p><div class="code">482910</div><p>IP 주소 및 포트</p><div class="ip">192.168.0.23:37105</div><div class="acts"><span class="no">취소</span></div></div>
+        <div class="shade" style="background:rgba(0,0,0,.3)"></div>
+        <div class="pull"><span>창은 그대로! 위에서 아래로 쓸기</span><i>↓</i></div>
+        <div class="dlg lft"><b class="h" style="color:#3b3f8f">기기 페어링</b><p>Wi‑Fi 페어링 코드</p><div class="code" style="letter-spacing:.02em;font-family:var(--font-head);font-weight:700">285910</div><p>IP 주소 및 포트</p><div class="ip">192.168.0.23:37105</div><div class="acts" style="justify-content:center"><span class="no">취소</span></div></div>
       </div></div>
-      <p class="cap"><b>3</b><span>숫자 6자리가 떠요. <strong>창은 그대로</strong> 두고 알림창만 내려요</span></p>
+      <p class="cap"><b>7</b><span>숫자 6자리를 기억하고, <strong>창은 닫지 말고</strong> 알림창만 내려요</span></p>
     </div>
     <div class="shot">
-      <div class="phone"><div class="scr">
-        <div class="sb"><span>12:34</span><span>▲ ▮</span></div>
-        <div class="shade" style="background:rgba(0,0,0,.55)"></div>
-        <div class="noti"><span class="from"><i></i>Shizuku · 지금</span><span class="msg">페어링 서비스를 찾았습니다</span><span class="act tap">페어링 코드 입력<span class="tip b">눌러요</span></span></div>
+      <div class="phone"><div class="scr shadebg">
+        <div class="sb" style="color:#fff"><span>12:35</span><span>▲ ▮</span></div>
+        <div class="ncard"><span class="nic"></span><div class="nt"><b>페어링 서비스를 찾았습니다</b></div><span class="chev tap">∨<span class="tip b">눌러서 펼치기</span></span></div>
+        <div class="ncard dim"><span class="nic" style="background:#8b95a7"></span><div class="nt">다른 알림</div><span class="chev">∨</span></div>
       </div></div>
-      <p class="cap"><b>4</b><span>Shizuku 알림의 <strong>페어링 코드 입력</strong></span></p>
+      <p class="cap"><b>8</b><span>Shizuku 알림은 <strong>접혀 있어요</strong> → 오른쪽 <strong>∨</strong></span></p>
     </div>
     <div class="shot">
-      <div class="phone"><div class="scr">
-        <div class="sb"><span>12:34</span><span>▲ ▮</span></div>
-        <div class="shade" style="background:rgba(0,0,0,.55)"></div>
-        <div class="noti"><span class="from"><i></i>Shizuku · 지금</span><span class="msg">페어링 코드</span><div class="field">482910<b class="tap">보내기<span class="tip t">눌러요</span></b></div></div>
-        <div class="kbd"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>⌫</span><span>0</span><span>✓</span></div>
+      <div class="phone"><div class="scr shadebg">
+        <div class="sb" style="color:#fff"><span>12:35</span><span>▲ ▮</span></div>
+        <div class="ncard col"><div class="nhead"><span class="nic"></span><div class="nt"><small>Shizuku 12:35</small><b>페어링 서비스를 찾았습니다</b></div><span class="chev">∧</span></div>
+          <span class="nact tap">페어링 코드 입력<span class="tip b">눌러요</span></span></div>
       </div></div>
-      <p class="cap"><b>5</b><span>숫자 6자리 입력 → <strong>보내기</strong>. “페어링 성공”이면 끝!</span></p>
+      <p class="cap"><b>9</b><span>펼쳐지면 <strong>페어링 코드 입력</strong></span></p>
+    </div>
+    <div class="shot">
+      <div class="phone"><div class="scr shadebg">
+        <div class="sb" style="color:#fff"><span>12:35</span><span>▲ ▮</span></div>
+        <div class="ncard col" style="padding-bottom:0;overflow:hidden"><div class="nhead"><span class="nic"></span><div class="nt"><small>Shizuku 12:35</small><b>페어링 서비스를 찾았습니다</b></div><span class="chev">∧</span></div>
+          <div class="inbar">285910<b class="tap">전송<span class="tip t">눌러요</span></b></div></div>
+        <div class="kbd2"><span>!#1</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>⌫</span></div>
+      </div></div>
+      <p class="cap"><b>10</b><span>숫자 6자리 입력 → <strong>전송</strong><br>(키보드가 한글이면 <strong>!#1</strong>로 숫자 키)</span></p>
     </div>
   </div>
-  <p class="seq-hint">옆으로 넘겨 보세요 → (5장)</p>
+  <p class="seq-hint">옆으로 넘겨 보세요 → (10장)</p>
   <ol class="do">
-    <li><div><strong>Shizuku</strong> 앱을 열고 <strong>알림 허용</strong> → ‘무선 디버깅으로 시작’의 <strong>페어링</strong>.
-      <span class="sub">알림이 꺼져 있으면 숫자를 넣을 곳이 없어요. 꼭 허용!</span></div></li>
-    <li><div>설정 → 개발자 옵션 → <strong>무선 디버깅 글자</strong>를 눌러 들어가서 → <strong>페어링 코드로 기기 페어링</strong>.</div></li>
-    <li><div>숫자 6자리 창이 뜨면 <strong>그대로 둔 채</strong>, 화면 맨 위에서 아래로 쓸어 <strong>알림창만</strong> 내려요.</div></li>
-    <li><div>Shizuku 알림의 <strong>페어링 코드 입력</strong>을 누르고 숫자를 넣어 <strong>보내기</strong>.</div></li>
+    <li><div><strong>Shizuku</strong> 앱 → 가운데 파란 버튼 <strong>페어링</strong>.</div></li>
+    <li><div>빨간 상자(“Shizuku가 알림을 게시하도록 허용하십시오”)가 보이면 <strong>알림 옵션</strong> → <strong>알림 허용</strong> 켜고 뒤로.
+      <span class="sub">알림이 꺼져 있으면 숫자를 넣을 곳이 없어요. 꼭 켜 주세요.</span></div></li>
+    <li><div>설명 화면의 <strong>개발자 옵션</strong> 버튼 → ‘<strong>무선 디버깅</strong>’ <strong>글자</strong> → <strong>페어링 코드로 기기 페어링</strong>.</div></li>
+    <li><div>숫자 6자리 창이 뜨면 <strong>그대로 둔 채</strong> 화면 맨 위에서 아래로 쓸어 <strong>알림창만</strong> 내려요.</div></li>
+    <li><div>Shizuku 알림 “페어링 서비스를 찾았습니다” 오른쪽 <strong>∨</strong> → <strong>페어링 코드 입력</strong> → 숫자 6자리 → <strong>전송</strong>.</div></li>
   </ol>
   <div class="note info"><span class="note-t">Z 폴드라면 화면 분할이 편해요</span><p>펼친 화면에 설정과 Shizuku를 나란히 띄우면 숫자를 보며 입력할 수 있어요. 필수는 아니에요.</p></div>
   <button class="donebtn" type="button" data-step="5">다 했어요</button>
@@ -532,42 +653,40 @@ footer { color: var(--ink-2); font-size: 13px; padding-top: 8px; text-align: cen
 <!-- 6 -->
 <section class="step" id="s6">
   <div class="step-head"><span class="num"><b>6</b></span><h2>Shizuku 시작하기</h2></div>
-  <p class="goal"><b>끝나면</b> Shizuku 맨 위가 초록색 <strong>‘실행 중’</strong>으로 바뀌어요.</p>
+  <p class="goal"><b>끝나면</b> Shizuku 맨 위 상자가 <strong>‘실행 중’</strong>으로 바뀌어요.</p>
   <div class="seq">
     <div class="shot">
-      <div class="phone"><div class="scr">
-        <div class="sb"><span>12:35</span><span>▲ ▮</span></div>
-        <div class="appbar"><span class="ai" style="background:linear-gradient(135deg,#3f7cf0,#26a6c9)">S</span><b>Shizuku</b></div>
-        <div class="card"><div class="state"><span class="lamp" style="background:#9aa1ad">!</span><div><div class="h">실행 중이 아님</div></div></div></div>
-        <div class="card"><div class="h">무선 디버깅으로 시작</div><div class="pills"><span>페어링</span><span class="tap">시작<span class="tip b">눌러요</span></span></div></div>
+      <div class="phone"><div class="scr sz">
+        <div class="sb"><span>12:36</span><span>▲ ▮</span></div>
+        <div class="sz-top"><b>Shizuku</b><span>⚙ ⋮</span></div>
+        <div class="sz-card row1"><span class="sz-ic">!</span><span>Shizuku가 실행 중이 아닙니다</span></div>
+        <div class="sz-card"><div class="row1"><span class="sz-ic">▼</span><span>무선 디버깅으로 시작</span></div>
+          <span class="sz-btn">↗ 단계별 가이드</span><span class="sz-btn">⛓ 페어링</span><span class="sz-btn tap">▶ 시작<span class="tip r" style="right:-54px;top:6px">눌러요</span></span></div>
       </div></div>
-      <p class="cap"><b>1</b><span><strong>시작</strong>을 눌러요</span></p>
+      <p class="cap"><b>1</b><span>Shizuku 앱으로 돌아와 맨 아래 <strong>시작</strong></span></p>
     </div>
     <div class="shot">
-      <div class="phone"><div class="scr">
-        <div class="sb"><span>12:35</span><span>▲ ▮</span></div>
-        <div class="appbar"><span class="ai" style="background:linear-gradient(135deg,#3f7cf0,#26a6c9)">S</span><b>Shizuku</b></div>
+      <div class="phone"><div class="scr sz">
+        <div class="sb"><span>12:36</span><span>▲ ▮</span></div>
+        <div class="sz-top"><b>Shizuku</b></div>
         <div class="term">Starting with wireless adb…<br>info: shizuku_starter begin<br>info: starting server…<br>info: done</div>
-        <p style="font-size:9.5px;color:var(--scr-ink2);padding:8px 12px">검은 화면에 글자가 잠깐 지나가요. 기다리면 돼요.</p>
+        <p style="font-size:9.5px;color:var(--scr-ink2);padding:8px 12px">글자가 잠깐 지나가요. 기다리면 돼요.</p>
       </div></div>
       <p class="cap"><b>2</b><span>글자가 지나가는 동안 잠깐 기다려요</span></p>
     </div>
     <div class="shot">
-      <div class="phone"><div class="scr">
-        <div class="sb"><span>12:35</span><span>▲ ▮</span></div>
-        <div class="appbar"><span class="ai" style="background:linear-gradient(135deg,#3f7cf0,#26a6c9)">S</span><b>Shizuku</b></div>
-        <div class="card" style="outline:2px solid #2fb57c;outline-offset:-2px"><div class="state"><span class="lamp" style="background:#2fb57c">✓</span><div><div class="h">Shizuku 실행 중</div><p>버전 13 · adb</p></div></div></div>
+      <div class="phone"><div class="scr sz">
+        <div class="sb"><span>12:36</span><span>▲ ▮</span></div>
+        <div class="sz-top"><b>Shizuku</b><span>⚙ ⋮</span></div>
+        <div class="sz-card row1" style="outline:2px solid #2fb57c;outline-offset:-2px"><span class="sz-ic" style="background:#d6f3e4;color:#1d8a57">✓</span><span>Shizuku가 실행 중입니다<small style="display:block;font-size:9px;color:var(--scr-ink2)">adb</small></span></div>
       </div></div>
-      <p class="cap"><b>3</b><span>초록색 <strong>실행 중</strong>이면 준비 완료!</span></p>
+      <p class="cap"><b>3</b><span>맨 위가 <strong>실행 중</strong>이면 준비 완료!</span></p>
     </div>
   </div>
   <p class="seq-hint">옆으로 넘겨 보세요 →</p>
   <div class="note warn"><span class="note-t">폰을 다시 켜면 Shizuku도 꺼져요</span><p>페어링은 남아 있어요. 나중에 다시 필요하면 <strong>4단계 → 6단계</strong>만 하면 돼요. 설치한 DropLet은 Shizuku가 꺼져 있어도 잘 동작해요.</p></div>
   <button class="donebtn" type="button" data-step="6">다 했어요</button>
 </section>
-
-<!-- =================== 설치 =================== -->
-<h2 class="part">설치</h2>
 
 <!-- 7 -->
 <section class="step" id="s7">
@@ -744,10 +863,11 @@ footer { color: var(--ink-2); font-size: 13px; padding-top: 8px; text-align: cen
   <button class="donebtn" type="button" data-step="10">다 했어요</button>
 </section>
 
-<div class="finish">
+<div class="finish" id="finish" hidden>
   <div class="logo" aria-hidden="true" style="height:70px"><span class="drop"></span><span class="isl"></span><span class="rip"></span></div>
   <h2>설치 끝! <span class="grad">DropLet</span>을 즐겨 주세요</h2>
   <p>앞으로 새 버전은 앱 안 <strong>설정 › 업데이트 › 확인</strong>으로 받을 수 있어요. 이때는 Shizuku도 무선 디버깅도 필요 없어요.</p>
+  <button class="btn ghost" type="button" id="restart">처음부터 다시 보기</button>
 </div>
 
 <h2 class="part">잘 안 될 때</h2>
@@ -809,37 +929,82 @@ adb install DropLet.apk</pre>
 
 </div>
 <script>
-// 단계 "다 했어요" 체크 (이 브라우저에만 저장) + 진행 막대
+// 단계 카드: 지금 단계 카드만 보이고, "완료"를 누르면 다음 카드로. 진행 상황은 이 브라우저에만 저장
 (function () {
-  var KEY = "droplet-guide-done";
-  var done = {};
-  try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
-  var total = 10, bar = document.getElementById("pbar"), txt = document.getElementById("ptext");
-  function render() {
-    var n = 0;
-    document.querySelectorAll(".donebtn").forEach(function (b) {
-      var s = b.getAttribute("data-step"), on = !!done[s];
-      if (on) n++;
-      b.closest("section").classList.toggle("done", on);
-      b.textContent = on ? "완료 ✓ (다시 누르면 취소)" : "다 했어요";
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    bar.style.width = (n / total * 100) + "%";
-    txt.textContent = n === total ? "모두 완료!" : n + " / " + total + " 단계";
-  }
-  document.querySelectorAll(".donebtn").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var s = b.getAttribute("data-step");
-      done[s] = !done[s];
-      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
-      render();
-      if (done[s]) {
-        var next = document.getElementById("s" + (parseInt(s, 10) + 1));
-        if (next) setTimeout(function () { next.scrollIntoView({ block: "start" }); }, 250);
-      }
-    });
+  var KEY = "droplet-guide-v2", TOTAL = 10;
+  // steps[0] = 시작 전 카드, steps[1..10] = 단계
+  var steps = [], st = { cur: 0, max: 1 };
+  for (var i = 0; i <= TOTAL; i++) steps.push(document.getElementById("s" + i));
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved && saved.cur) st = saved; } catch (e) {}
+  var m = /^#s(\d+)$/.exec(location.hash || "");
+  if (m) { var h = parseInt(m[1], 10); if (h >= 0 && h <= TOTAL) { st.cur = h; st.max = Math.max(st.max, h); } }
+  var dots = document.getElementById("dots"), bar = document.getElementById("pbar"), txt = document.getElementById("ptext");
+  var finish = document.getElementById("finish"), top = document.getElementById("top");
+  function group(n) { return n <= 3 ? "준비" : n <= 6 ? "연결" : "설치"; }
+
+  // 카드마다: 꼬리표(준비 · 연결 · 설치) + 이전 / 완료 버튼
+  // 시작 전 카드: "시작하기 →"
+  (function () {
+    var chip = document.createElement("span"); chip.className = "grpchip"; chip.textContent = "시작 전에";
+    steps[0].insertBefore(chip, steps[0].firstChild);
+    var b = steps[0].querySelector(".donebtn");
+    var nav = document.createElement("div"); nav.className = "cardnav";
+    b.parentNode.insertBefore(nav, b); nav.appendChild(b);
+    b.textContent = "시작하기 →";
+    b.addEventListener("click", function () { go(1, false); });
+  })();
+  steps.forEach(function (sec, idx) {
+    var n = idx;
+    if (n === 0) return;
+    var chip = document.createElement("span");
+    chip.className = "grpchip"; chip.textContent = group(n) + " · " + n + " / " + TOTAL + " 단계";
+    sec.insertBefore(chip, sec.firstChild);
+    var done = sec.querySelector(".donebtn");
+    var nav = document.createElement("div"); nav.className = "cardnav";
+    var prev = document.createElement("button"); prev.type = "button"; prev.className = "prev"; prev.textContent = "← 이전";
+    prev.addEventListener("click", function () { go(n - 1, true); });
+    done.parentNode.insertBefore(nav, done); nav.appendChild(prev); nav.appendChild(done);
+    done.textContent = n === TOTAL ? "완료! 설치 끝 🎉" : "완료하고 " + (n + 1) + "단계로 →";
+    done.addEventListener("click", function () { st.max = Math.max(st.max, n + 1); go(n + 1, false); });
   });
-  render();
+  for (var d = 1; d <= TOTAL; d++) {
+    (function (n) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = n;
+      b.setAttribute("aria-label", n + "단계로 가기");
+      b.addEventListener("click", function () { if (n <= st.max) go(n, n < st.cur); });
+      dots.appendChild(b);
+    })(d);
+  }
+  document.getElementById("restart").addEventListener("click", function () { st = { cur: 0, max: 1 }; go(0, true); });
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function render(back) {
+    var fin = st.cur > TOTAL;
+    steps.forEach(function (sec, idx) {
+      var on = idx === st.cur;
+      sec.classList.remove("cur", "back");
+      if (on) { void sec.offsetWidth; sec.classList.add("cur"); if (back) sec.classList.add("back"); }
+    });
+    finish.hidden = !fin;
+    Array.prototype.forEach.call(dots.children, function (b, idx) {
+      var n = idx + 1;
+      b.className = n === st.cur ? "cur" : (n < st.max || fin ? "done" : "");
+      b.textContent = (n < st.max || fin) && n !== st.cur ? "✓" : n;
+      b.disabled = n > st.max;
+    });
+    var doneCount = fin ? TOTAL : st.max - 1;
+    bar.style.width = (doneCount / TOTAL * 100) + "%";
+    txt.textContent = fin ? "모두 완료!" : st.cur === 0 ? "시작 전 · 10단계" : st.cur + " / " + TOTAL + " 단계";
+  }
+  function go(n, back) {
+    st.cur = Math.max(0, Math.min(TOTAL + 1, n));
+    save(); render(back);
+    if (history.replaceState) history.replaceState(null, "", st.cur <= TOTAL ? "#s" + st.cur : "#done");
+    // 카드 맨 위가 보이게 (진행 막대 바로 아래)
+    var y = top.getBoundingClientRect().top + window.scrollY - 8;
+    if (window.scrollY > y) window.scrollTo({ top: y, behavior: "smooth" });
+  }
+  render(false);
 
   // 최신 버전 번호 · 크기 표시 (실패하면 기본 문구 그대로)
   try {
@@ -848,8 +1013,7 @@ adb install DropLet.apk</pre>
       .then(function (j) {
         if (!j || !j.tag_name) return;
         var a = (j.assets || []).filter(function (x) { return /\.apk$/i.test(x.name); })[0];
-        var meta = document.getElementById("dlmeta");
-        meta.textContent = j.tag_name + (a ? " · " + (a.size / 1048576).toFixed(1) + " MB" : "") + " · 누르면 바로 받아져요";
+        document.getElementById("dlmeta").textContent = j.tag_name + (a ? " · " + (a.size / 1048576).toFixed(1) + " MB" : "") + " · 누르면 바로 받아져요";
         if (a && a.browser_download_url) document.getElementById("dl").href = a.browser_download_url;
       })
       .catch(function () {});
